@@ -59,3 +59,7 @@ You can have solr skipped with:
 \# puppet module install puppetlabs-tomcat
 
 \# puppet apply /etc/puppet/omeka-setup.pp
+
+At this stage, omeka should be installed at /var/www/html/omeka-2.x/
+
+You can install plugins at will from official downloads or our git repos into the plugins/ directory.
