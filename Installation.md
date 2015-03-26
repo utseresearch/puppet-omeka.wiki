@@ -1,0 +1,61 @@
+log into Nectar
+
+create keypair
+
+install nectar image of centos 6.5
+
+assign keypair
+
+apply ssh and http security policies, remove "default"
+
+fire it up, log in
+
+\# yum update
+
+\# cat /etc/redhat-release 
+
+should give you OS version 6.6
+
+\# vi /etc/hostname
+
+set FQDN here and either in /etc/hosts or a DNS record
+
+\# hostname -F /etc/hostname
+
+\# yum install puppet
+
+\# yum install git
+
+\# cd /etc/puppet
+
+\# git clone https://github.com/utseresearch/puppet-omeka.git
+
+\# mv puppet-omeka omeka
+
+\# vi omeka-setup.pp
+
+and sub in your desired passwords, with 
+
+    class { 'omeka':
+        omeka_hostname   => 'myhost.example.com',
+        mysql_root       => 'anexamplerootpassword',
+        omekadb_password => 'anomekauserdbpassword'
+    }
+
+You can have solr skipped with:
+
+`solrsearch => false`
+
+\# puppet module install puppetlabs/stdlib
+
+\# puppet module install puppetlabs-mysql
+
+\# puppet module install puppetlabs-apache
+
+\# puppet module install spiette-selinux
+
+\# puppet module install camptocamp-archive
+
+\# puppet module install puppetlabs-tomcat
+
+\# puppet apply /etc/puppet/omeka-setup.pp
