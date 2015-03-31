@@ -18,7 +18,7 @@ should give you OS version 6.6
 
 \# vi /etc/hostname
 
-set FQDN here and either in /etc/hosts or a DNS record
+set FQDN here (e.g. omeka-test.mydomain.org) and either in /etc/hosts or a DNS record
 
 \# hostname -F /etc/hostname
 
@@ -34,10 +34,10 @@ set FQDN here and either in /etc/hosts or a DNS record
 
 \# vi omeka-setup.pp
 
-and sub in your desired passwords, with 
+and sub in your desired passwords and hostname, with 
 
     class { 'omeka':
-        omeka_hostname   => 'myhost.example.com',
+        omeka_hostname   => 'omeka-test.mydomain.org',
         mysql_root       => 'anexamplerootpassword',
         omekadb_password => 'anomekauserdbpassword'
     }
