@@ -18,7 +18,7 @@ should give you OS version 6.6
 
 \# vi /etc/hostname
 
-set FQDN here (e.g. omeka-test.mydomain.org) and either in /etc/hosts or a DNS record
+set a fully qualified domain name here (which contains a top-level domain e.g. omeka-test.mydomain.org or omeka-dev.localdomain) and either in /etc/hosts or a DNS A record
 
 \# hostname -F /etc/hostname
 
