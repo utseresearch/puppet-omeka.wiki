@@ -1,5 +1,7 @@
 log into Nectar
 
+( See http://support.rc.nectar.org.au/docs/launching-123 for guidance )
+
 create keypair
 
 install nectar image of centos 6.5
