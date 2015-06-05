@@ -22,6 +22,7 @@ set a fully qualified domain name here (which contains a top-level domain e.g. o
 
 \# hostname -F /etc/hostname
 
+\# yum install epel-release
 \# yum install puppet
 
 \# yum install git
