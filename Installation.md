@@ -11,32 +11,29 @@ assign keypair
 apply ssh and http security policies, remove "default"
 
 fire it up, log in
+```
+sudo yum update
 
-\# yum update
+cat /etc/redhat-release 
 
-\# cat /etc/redhat-release 
-
+```
 should give you OS version 6.6
 
-\# vi /etc/hostname
+```
+vi /etc/hostname
 
+```
 set a fully qualified domain name here (which contains a top-level domain e.g. omeka-test.mydomain.org or omeka-dev.localdomain) and either in /etc/hosts or a DNS A record
-
-\# hostname -F /etc/hostname
-
-\# yum install epel-release
-\# yum install puppet
-
-\# yum install git
-
-\# cd /etc/puppet
-
-\# git clone https://github.com/utseresearch/puppet-omeka.git
-
-\# mv puppet-omeka omeka
-
-\# vi /etc/puppet/omeka-setup.pp
-
+```
+sudo hostname -F /etc/hostname
+sudo yum install epel-release
+sudo yum install puppet
+sudo yum install git
+sudo cd /etc/puppet
+sudo git clone https://github.com/utseresearch/puppet-omeka.git
+sudo mv puppet-omeka /etc/puppet/modules/omeka
+sudo vi /etc/puppet/omeka-setup.pp
+```
 and sub in your desired passwords and hostname, with 
 
     class { 'omeka':
@@ -50,19 +47,19 @@ You can have solr skipped with:
 `solrsearch => false`
 
 ```
-puppet module install puppetlabs/stdlib
+sudo puppet module install puppetlabs/stdlib
 
-puppet module install puppetlabs-mysql
+sudo puppet module install puppetlabs-mysql
 
-puppet module install puppetlabs-apache
+sudo puppet module install puppetlabs-apache
 
-puppet module install spiette-selinux
+sudo puppet module install spiette-selinux
 
-puppet module install camptocamp-archive
+sudo puppet module install camptocamp-archive
 
-puppet module install puppetlabs-tomcat
+sudo puppet module install puppetlabs-tomcat
 
-puppet apply /etc/puppet/omeka-setup.pp
+sudo puppet apply /etc/puppet/omeka-setup.pp
 
 ```
 
